@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主窗口（选中+右键） — IDE Config Manager</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI','Microsoft YaHei',sans-serif;background:#e8eaed;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px}
+.window{width:1240px;height:760px;background:#fff;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,0.15);display:flex;flex-direction:column;overflow:hidden}
+.titlebar{height:36px;background:#1a237e;display:flex;align-items:center;padding:0 12px;color:#fff;font-size:12px}
+.titlebar .menu-btn{font-size:18px;margin-right:8px;cursor:default;opacity:0.8;padding:2px 6px;border-radius:2px}
+.titlebar .title{flex:1;text-align:center;font-size:12px;opacity:0.9}
+.titlebar .win-btn{width:46px;height:36px;display:flex;align-items:center;justify-content:center;cursor:default;font-size:14px}
+.titlebar .win-btn.close:hover{background:#e81123}
+.menubar{height:30px;background:#fafafa;border-bottom:1px solid #e0e0e0;display:flex;align-items:center;padding:0 8px;font-size:12px;gap:4px}
+.menubar span{padding:4px 10px;cursor:default;border-radius:3px;color:#333}
+.content{flex:1;display:flex;overflow:hidden}
+.left-panel{width:210px;background:#f5f6f8;border-right:1px solid #e0e0e0;display:flex;flex-direction:column;padding:8px}
+.panel-title{font-size:11px;color:#888;text-transform:uppercase;padding:4px 8px;margin-bottom:4px;font-weight:600;letter-spacing:0.5px}
+.tree{flex:1;overflow-y:auto;font-size:13px}
+.tree-item{display:flex;align-items:center;padding:4px 8px;border-radius:4px;cursor:default;color:#333;gap:6px;margin:1px 0}
+.tree-item:hover{background:#e3e8f0}
+.tree-item.selected{background:#d4dceb;color:#1a237e}
+.tree-item .icon{font-size:14px;width:18px;text-align:center}
+.tree-item.child{padding-left:30px}
+.tree-item .badge{font-size:10px;background:#e0e0e0;padding:0 6px;border-radius:8px;margin-left:auto;color:#666}
+.tree-item.target{background:#e8f5e9;border:1px solid #c8e6c9;border-radius:4px}
+.tree-item.target::after{content:'目标';font-size:9px;background:#4caf50;color:#fff;padding:0 4px;border-radius:3px;margin-left:4px}
+.center-panel{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid #e0e0e0;background:#fafafa;padding:0 12px;gap:0}
+.tab{padding:8px 16px;font-size:13px;cursor:default;border-bottom:2px solid transparent;color:#888;margin-bottom:-1px}
+.tab.active{color:#1565c0;border-bottom-color:#1565c0;font-weight:500}
+.tab .count{font-size:10px;color:#888;margin-left:4px}
+.table-container{flex:1;overflow-y:auto;font-size:13px;position:relative}
+table{width:100%;border-collapse:collapse}
+th{background:#f5f6f8;padding:6px 12px;text-align:left;font-weight:500;color:#666;font-size:12px;border-bottom:1px solid #e0e0e0}
+td{padding:5px 12px;border-bottom:1px solid #f0f0f0}
+tr:hover td{background:#f5f7fa}
+tr.selected td{background:#e3f2fd}
+tr.selected td:first-child{color:#1565c0}
+.checkbox{width:14px;height:14px;border:1.5px solid #bbb;border-radius:2px;display:inline-block;vertical-align:middle;margin-right:6px;cursor:default}
+.checkbox.checked{background:#1565c0;border-color:#1565c0;position:relative}
+.checkbox.checked::after{content:'✓';color:#fff;font-size:10px;position:absolute;top:-1px;left:2px}
+.context-menu{position:absolute;background:#fff;border:1px solid #ddd;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,0.12);padding:4px 0;z-index:10;min-width:180px;top:140px;left:150px}
+.ctx-item{padding:7px 14px;font-size:12px;cursor:default;color:#333;display:flex;align-items:center;gap:8px}
+.ctx-item:hover{background:#f0f4ff;color:#1565c0}
+.ctx-item .shortcut{font-size:10px;color:#999;margin-left:auto}
+.ctx-divider{height:1px;background:#eee;margin:3px 0}
+.ctx-item.danger{color:#d32f2f}
+.ctx-item.danger:hover{background:#ffebee}
+.preview-area{height:40%;border-top:1px solid #e0e0e0;overflow:hidden;display:flex;flex-direction:column}
+.preview-header{background:#fafafa;padding:6px 12px;font-size:11px;color:#888;border-bottom:1px solid #e0e0e0;display:flex;align-items:center;justify-content:space-between}
+.preview-content{flex:1;overflow-y:auto;padding:12px;font-family:'Cascadia Code','Consolas',monospace;font-size:12px;line-height:1.7;color:#333;white-space:pre-wrap}
+.right-panel{width:240px;background:#fafafa;border-left:1px solid #e0e0e0;padding:12px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+.section{background:#fff;border:1px solid #e0e0e0;border-radius:6px;padding:12px}
+.section-title{font-size:11px;color:#888;font-weight:600;text-transform:uppercase;margin-bottom:8px;letter-spacing:0.5px}
+select{width:100%;padding:6px 8px;border:1px solid #ddd;border-radius:4px;font-size:12px;background:#fff}
+.btn{width:100%;padding:7px;border:1px solid #ddd;border-radius:4px;font-size:12px;cursor:default;text-align:center;background:#fff;color:#333}
+.btn.primary{background:#1565c0;color:#fff;border-color:#1565c0}
+.selected-info{font-size:11px;color:#1565c0;text-align:center;padding:4px;font-weight:500}
+.checkbox-label{display:flex;align-items:center;gap:8px;font-size:12px;color:#333;padding:4px 0}
+.statusbar{height:26px;background:#f0f0f0;border-top:1px solid #e0e0e0;display:flex;align-items:center;padding:0 12px;font-size:11px;color:#666;gap:16px}
+.statusbar .dot{width:7px;height:7px;border-radius:50%;background:#4caf50}
+.statusbar .sep{color:#ccc}
+</style>
+</head>
+<body>
+<div class="window">
+  <div class="titlebar"><span class="menu-btn">≡</span><span class="title">IDE Config Manager</span><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn close">×</span></div>
+  <div class="menubar"><span>文件</span><span>视图</span><span>帮助</span></div>
+  <div class="content">
+    <div class="left-panel">
+      <div class="panel-title">IDE 配置源</div>
+      <div class="tree">
+        <div class="tree-item selected"><span class="icon">🏠</span> opencode</div>
+        <div class="tree-item child"><span class="icon">📁</span> skills <span class="badge">55</span></div>
+        <div class="tree-item child"><span class="icon">📄</span> rules <span class="badge">3</span></div>
+        <div class="tree-item target"><span class="icon">🏠</span> Cursor</div>
+        <div class="tree-item child"><span class="icon">📁</span> skills <span class="badge">70</span></div>
+        <div class="tree-item child"><span class="icon">📄</span> rules <span class="badge">1</span></div>
+        <div class="tree-item child"><span class="icon">🤖</span> agents <span class="badge">5</span></div>
+        <div class="tree-item"><span class="icon">🏠</span> Claude</div>
+        <div class="tree-item child"><span class="icon">📁</span> skills <span class="badge">3</span></div>
+      </div>
+    </div>
+    <div class="center-panel">
+      <div class="tabs"><div class="tab active">Skills <span class="count">55</span></div><div class="tab">Rules <span class="count">3</span></div></div>
+      <div class="table-container">
+        <table>
+          <thead><tr><th style="width:30px"></th><th>名称</th><th style="width:80px">大小</th><th style="width:140px">修改时间</th></tr></thead>
+          <tbody>
+            <tr><td><span class="checkbox"></span></td><td>brainstorm</td><td>2.3 KB</td><td>2026-08-01 14:30</td></tr>
+            <tr class="selected"><td><span class="checkbox checked"></span></td><td>code-review</td><td>4.1 KB</td><td>2026-08-05 09:15</td></tr>
+            <tr class="selected"><td><span class="checkbox checked"></span></td><td>unit-test-generator</td><td>3.2 KB</td><td>2026-08-03 16:42</td></tr>
+            <tr><td><span class="checkbox"></span></td><td>api-design</td><td>1.8 KB</td><td>2026-07-28 11:20</td></tr>
+            <tr><td><span class="checkbox"></span></td><td>ddd-domain-design</td><td>5.0 KB</td><td>2026-08-02 08:55</td></tr>
+          </tbody>
+        </table>
+        <div class="context-menu">
+          <div class="ctx-item">📤 同步到 Cursor <span class="shortcut">Ctrl+S</span></div>
+          <div class="ctx-item">📤 同步到 Claude</div>
+          <div class="ctx-divider"></div>
+          <div class="ctx-item">✎ 编辑内容</div>
+          <div class="ctx-item">📂 打开所在目录</div>
+          <div class="ctx-divider"></div>
+          <div class="ctx-item danger">🗑 删除</div>
+        </div>
+      </div>
+      <div class="preview-area">
+        <div class="preview-header"><span>📄 内容预览 — code-review</span></div>
+        <div class="preview-content"># Skill: 代码审核助手
+
+全面的代码审核工具，从架构设计、编码规范、异常处理、安全性、
+ABP合规性等多个维度审查代码质量，输出结构化审核报告。</div>
+      </div>
+    </div>
+    <div class="right-panel">
+      <div class="section">
+        <div class="section-title">同步操作</div>
+        <div style="margin-bottom:8px"><div style="font-size:11px;color:#888;margin-bottom:4px">目标 IDE</div><select><option>Cursor</option></select></div>
+        <div style="margin-bottom:8px"><div style="font-size:11px;color:#888;margin-bottom:4px">同步策略</div><select><option>覆盖</option></select></div>
+        <div class="selected-info">◉ 已选中 2 项</div>
+        <button class="btn primary" style="margin-bottom:6px">🔍 同步预览</button>
+        <button class="btn">▶ 开始同步</button>
+      </div>
+      <div class="section">
+        <div class="section-title">监控设置</div>
+        <label class="checkbox-label"><input type="checkbox"> 启用文件监控</label>
+      </div>
+    </div>
+  </div>
+  <div class="statusbar"><span class="dot"></span> 就绪 <span class="sep">|</span> 源: opencode → 目标: Cursor <span class="sep">|</span> 已选 2 项</div>
+</div>
+</body>
+</html>

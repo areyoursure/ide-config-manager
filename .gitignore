@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 运行时文件
+debug.log
+summary_out.txt
+summary_out2.txt
+
+# 本地配置（含用户路径）
+config.json

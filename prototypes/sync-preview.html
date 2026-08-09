@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同步预览 — IDE Config Manager</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI','Microsoft YaHei',sans-serif;background:rgba(0,0,0,0.4);display:flex;justify-content:center;align-items:center;min-height:100vh}
+.dialog{width:680px;background:#fff;border-radius:10px;box-shadow:0 12px 48px rgba(0,0,0,0.25);overflow:hidden}
+.titlebar{height:38px;background:#1a237e;display:flex;align-items:center;padding:0 16px;color:#fff;font-size:13px;font-weight:500}
+.titlebar .title{flex:1}
+.titlebar .close{width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:default;font-size:16px;border-radius:0}
+.titlebar .close:hover{background:#e81123}
+.body{padding:20px}
+.summary{background:#f5f7fa;border-radius:8px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;gap:24px;font-size:13px}
+.summary .arrow{font-size:20px;color:#1565c0}
+.summary .label{color:#888;font-size:11px;margin-bottom:2px}
+.summary .value{color:#333;font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px}
+th{background:#f5f6f8;padding:8px 12px;text-align:left;font-weight:500;color:#666;font-size:12px;border-bottom:1px solid #e0e0e0}
+td{padding:8px 12px;border-bottom:1px solid #f0f0f0}
+tr:hover td{background:#fafbfc}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:500}
+.badge-new{background:#e8f5e9;color:#2e7d32}
+.badge-conflict{background:#fff3e0;color:#e65100}
+.badge-skip{background:#f5f5f5;color:#999}
+.stats{display:flex;gap:16px;padding:10px 0;font-size:13px;color:#666;margin-bottom:12px}
+.stats .stat{display:flex;align-items:center;gap:6px}
+.stats .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.stats .dot.green{background:#4caf50}
+.stats .dot.orange{background:#ff9800}
+.stats .dot.gray{background:#bbb}
+.diff-preview{background:#fafafa;border:1px solid #e0e0e0;border-radius:6px;overflow:hidden}
+.diff-header{background:#f0f0f0;padding:6px 12px;font-size:11px;color:#888;font-weight:500}
+.diff-content{font-family:'Cascadia Code','Consolas',monospace;font-size:12px;line-height:1.8;padding:10px 12px;overflow-y:auto;max-height:120px}
+.diff-line{padding:0 8px;margin:0 -12px}
+.diff-line.add{background:#e6ffed;color:#1b5e20}
+.diff-line.add::before{content:'+ ';color:#4caf50;font-weight:bold}
+.diff-line.del{background:#ffeef0;color:#b71c1c}
+.diff-line.del::before{content:'- ';color:#e53935;font-weight:bold}
+.diff-line.ctx{color:#666}
+.diff-line.ctx::before{content:'  '}
+.actions{display:flex;justify-content:flex-end;gap:10px;padding-top:16px;border-top:1px solid #eee;margin-top:16px}
+.btn{padding:8px 20px;border-radius:5px;font-size:13px;cursor:default;border:1px solid #ddd;background:#fff;color:#333}
+.btn.primary{background:#1565c0;color:#fff;border-color:#1565c0}
+.btn.primary:hover{background:#1254a8}
+</style>
+</head>
+<body>
+<div class="dialog">
+  <div class="titlebar"><span class="title">同步预览</span><span class="close">×</span></div>
+  <div class="body">
+    <div class="summary">
+      <div><div class="label">源</div><div class="value">opencode</div></div>
+      <div class="arrow">→</div>
+      <div><div class="label">目标</div><div class="value">Cursor</div></div>
+      <div style="margin-left:auto"><div class="label">策略</div><div class="value">覆盖</div></div>
+      <div><div class="label">共</div><div class="value">5 项</div></div>
+    </div>
+
+    <table>
+      <thead><tr><th style="width:80px">状态</th><th>名称</th><th style="width:80px">操作</th><th style="width:70px">大小</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-new">新建</span></td><td>brainstorm</td><td>将创建</td><td>2.3 KB</td><td style="color:#888">目标不存在</td></tr>
+        <tr style="background:#fffbf5"><td><span class="badge badge-conflict">冲突</span></td><td>code-review</td><td>将覆盖</td><td>4.1 KB</td><td style="color:#888">内容不同</td></tr>
+        <tr><td><span class="badge badge-skip">跳过</span></td><td>api-design</td><td>跳过</td><td>1.8 KB</td><td style="color:#888">内容相同</td></tr>
+        <tr><td><span class="badge badge-new">新建</span></td><td>ddd-domain</td><td>将创建</td><td>5.0 KB</td><td style="color:#888">目标不存在</td></tr>
+        <tr style="background:#fffbf5"><td><span class="badge badge-conflict">冲突</span></td><td>unit-test</td><td>将覆盖</td><td>3.2 KB</td><td style="color:#888">内容不同</td></tr>
+      </tbody>
+    </table>
+
+    <div class="stats">
+      <div class="stat"><span class="dot green"></span> 新建: 2 项</div>
+      <div class="stat"><span class="dot orange"></span> 冲突: 2 项</div>
+      <div class="stat"><span class="dot gray"></span> 跳过: 1 项</div>
+    </div>
+
+    <div class="diff-preview">
+      <div class="diff-header">差异预览: code-review (点击行切换)</div>
+      <div class="diff-content">
+        <div class="diff-line ctx"># Skill: 代码审核助手</div>
+        <div class="diff-line ctx"></div>
+        <div class="diff-line del">## 功能概述</div>
+        <div class="diff-line del">全面的代码审核工具</div>
+        <div class="diff-line add">## 完整功能概述</div>
+        <div class="diff-line add">全面的代码审核工具，从架构设计、编码规范、</div>
+        <div class="diff-line add">异常处理、安全性、ABP合规性等多维度审查</div>
+        <div class="diff-line ctx"></div>
+        <div class="diff-line ctx">## 审核维度</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn">取消</button>
+      <button class="btn primary">确认同步 (5 项)</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

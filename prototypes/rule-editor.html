@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新建 Rule — IDE Config Manager</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI','Microsoft YaHei',sans-serif;background:rgba(0,0,0,0.4);display:flex;justify-content:center;align-items:center;min-height:100vh}
+.dialog{width:600px;background:#fff;border-radius:10px;box-shadow:0 12px 48px rgba(0,0,0,0.25);overflow:hidden}
+.titlebar{height:38px;background:#1a237e;display:flex;align-items:center;padding:0 16px;color:#fff;font-size:13px;font-weight:500}
+.titlebar .title{flex:1}
+.titlebar .close{width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:default;font-size:16px}
+.titlebar .close:hover{background:#e81123}
+.body{padding:20px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:12px;font-weight:500;color:#333;margin-bottom:4px}
+.form-group .hint{font-size:11px;color:#888;margin-top:2px}
+input[type=text]{width:100%;padding:8px 10px;border:1px solid #ddd;border-radius:5px;font-size:13px;font-family:inherit;outline:none}
+input[type=text]:focus{border-color:#1565c0;box-shadow:0 0 0 2px rgba(21,101,192,0.1)}
+input[type=text].error{border-color:#e53935;background:#fff5f5}
+.error-msg{font-size:11px;color:#e53935;margin-top:2px}
+select{width:100%;padding:8px 10px;border:1px solid #ddd;border-radius:5px;font-size:13px;background:#fff;font-family:inherit;cursor:default}
+select:focus{border-color:#1565c0}
+.suffix{font-size:12px;color:#888;margin-left:4px}
+textarea{width:100%;height:200px;padding:10px 12px;border:1px solid #ddd;border-radius:5px;font-family:'Cascadia Code','Consolas',monospace;font-size:12px;line-height:1.6;resize:vertical;outline:none}
+textarea:focus{border-color:#1565c0;box-shadow:0 0 0 2px rgba(21,101,192,0.1)}
+.footer-info{background:#f5f7fa;border-radius:6px;padding:10px 12px;font-size:12px;color:#666;margin-bottom:16px;display:flex;gap:16px}
+.footer-info .label{color:#888;font-size:11px}
+.footer-info .value{color:#333;font-weight:500}
+.actions{display:flex;justify-content:flex-end;gap:10px;padding-top:16px;border-top:1px solid #eee}
+.btn{padding:8px 20px;border-radius:5px;font-size:13px;cursor:default;border:1px solid #ddd;background:#fff;color:#333}
+.btn.primary{background:#1565c0;color:#fff;border-color:#1565c0}
+</style>
+</head>
+<body>
+<div class="dialog">
+  <div class="titlebar"><span class="title">新建 Rule — Cursor</span><span class="close">×</span></div>
+  <div class="body">
+    <div class="form-group">
+      <label>名称 <span style="color:#e53935">*</span></label>
+      <div style="display:flex;align-items:center">
+        <input type="text" value="code-style-guide" style="flex:1">
+        <span class="suffix">.mdc</span>
+      </div>
+      <div class="hint">* 必填，只能包含字母、数字、下划线、连字符</div>
+    </div>
+
+    <div class="form-group">
+      <label>模板</label>
+      <select>
+        <option>基础规则</option>
+        <option selected>代码规范</option>
+        <option>安全规则</option>
+        <option>空白模板</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>内容</label>
+      <textarea># code-style-guide
+
+## 规则描述
+定义项目代码风格和编码规范，确保团队代码一致性。
+
+## 适用语言
+C# / TypeScript / Python
+
+## 规则内容
+1. **命名规范** — 使用 PascalCase 命名类和方法，camelCase 命名变量
+2. **缩进** — 使用 4 空格缩进，禁止 Tab
+3. **行宽** — 每行不超过 120 字符
+4. **注释** — 公共方法必须包含 XML 文档注释
+
+## 示例
+### ✅ 正确示例
+```csharp
+public class UserService
+{
+    public async Task<UserDto> GetUserAsync(Guid userId)
+    {
+        // 实现
+    }
+}
+```
+
+### ❌ 错误示例
+```csharp
+public class user_service
+{
+    public async Task<UserDto> get_user(Guid userId) { }
+}</textarea>
+    </div>
+
+    <div class="footer-info">
+      <div><div class="label">IDE</div><div class="value">Cursor</div></div>
+      <div><div class="label">保存位置</div><div class="value">~/.cursor/rules/code-style-guide.mdc</div></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn">取消</button>
+      <button class="btn primary">保存</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

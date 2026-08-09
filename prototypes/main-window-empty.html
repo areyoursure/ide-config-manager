@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>空状态 — IDE Config Manager</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI','Microsoft YaHei',sans-serif;background:#e8eaed;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px}
+.window{width:1100px;height:650px;background:#fff;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,0.15);display:flex;flex-direction:column;overflow:hidden}
+.titlebar{height:36px;background:#1a237e;display:flex;align-items:center;padding:0 12px;color:#fff;font-size:12px}
+.titlebar .title{flex:1;text-align:center;font-size:12px;opacity:0.9}
+.titlebar .win-btn{width:46px;height:36px;display:flex;align-items:center;justify-content:center;cursor:default;font-size:14px}
+.titlebar .win-btn.close:hover{background:#e81123}
+.menubar{height:30px;background:#fafafa;border-bottom:1px solid #e0e0e0;display:flex;align-items:center;padding:0 8px;font-size:12px;gap:4px}
+.menubar span{padding:4px 10px;cursor:default;border-radius:3px;color:#333}
+.content{flex:1;display:flex;overflow:hidden}
+.left-panel{width:210px;background:#f5f6f8;border-right:1px solid #e0e0e0;padding:8px;display:flex;flex-direction:column}
+.panel-title{font-size:11px;color:#888;text-transform:uppercase;padding:4px 8px;margin-bottom:4px;font-weight:600}
+.tree{flex:1;font-size:13px;color:#bbb;text-align:center;padding-top:60px;line-height:2}
+.add-btn{width:100%;padding:6px;border:1px dashed #bbb;background:transparent;border-radius:4px;cursor:default;font-size:12px;color:#888;margin-top:8px}
+.center-panel{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid #e0e0e0;background:#fafafa;padding:0 12px}
+.tab{padding:8px 16px;font-size:13px;cursor:default;border-bottom:2px solid transparent;color:#888;margin-bottom:-1px}
+.tab.active{color:#1565c0;border-bottom-color:#1565c0;font-weight:500}
+.empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#999;gap:8px}
+.empty-state .icon{font-size:48px;margin-bottom:8px;opacity:0.3}
+.empty-state .title{font-size:16px;color:#666;font-weight:500}
+.empty-state .desc{font-size:13px;color:#999;text-align:center;line-height:1.8}
+.right-panel{width:240px;background:#fafafa;border-left:1px solid #e0e0e0;padding:12px}
+.section{background:#fff;border:1px solid #e0e0e0;border-radius:6px;padding:12px;margin-bottom:12px}
+.section-title{font-size:11px;color:#888;font-weight:600;text-transform:uppercase;margin-bottom:8px;letter-spacing:0.5px}
+.btn{width:100%;padding:7px;border:1px solid #ddd;border-radius:4px;font-size:12px;cursor:default;text-align:center;background:#fff;color:#999}
+.statusbar{height:26px;background:#f0f0f0;border-top:1px solid #e0e0e0;display:flex;align-items:center;padding:0 12px;font-size:11px;color:#666;gap:16px}
+</style>
+</head>
+<body>
+<div class="window">
+  <div class="titlebar"><span class="title">IDE Config Manager</span><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn close">×</span></div>
+  <div class="menubar"><span>文件</span><span>视图</span><span>帮助</span></div>
+  <div class="content">
+    <div class="left-panel">
+      <div class="panel-title">IDE 配置源</div>
+      <div class="tree">暂无配置源<br><br>点击下方按钮<br>添加第一个 IDE 源</div>
+      <button class="add-btn">+ 添加源</button>
+    </div>
+    <div class="center-panel">
+      <div class="tabs"><div class="tab active">Skills</div><div class="tab">Rules</div><div class="tab">Agents</div></div>
+      <div class="empty-state">
+        <div class="icon">📂</div>
+        <div class="title">暂无配置项</div>
+        <div class="desc">该分类下暂无配置项<br>请先添加 IDE 源或检查目录是否存在配置</div>
+      </div>
+    </div>
+    <div class="right-panel">
+      <div class="section"><div class="section-title">同步操作</div><button class="btn" disabled>请先选择源和目标</button></div>
+      <div class="section"><div class="section-title">规则管理</div><button class="btn" disabled>请先选择 IDE 源</button></div>
+    </div>
+  </div>
+  <div class="statusbar">● 就绪 | 0 个IDE源 | 监控: 关闭</div>
+</div>
+</body>
+</html>

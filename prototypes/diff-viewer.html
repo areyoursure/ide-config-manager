@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>差异对比 — IDE Config Manager</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI','Microsoft YaHei',sans-serif;background:rgba(0,0,0,0.4);display:flex;justify-content:center;align-items:center;min-height:100vh}
+.dialog{width:820px;background:#fff;border-radius:10px;box-shadow:0 12px 48px rgba(0,0,0,0.25);overflow:hidden}
+.titlebar{height:38px;background:#1a237e;display:flex;align-items:center;padding:0 16px;color:#fff;font-size:13px;font-weight:500}
+.titlebar .title{flex:1}
+.titlebar .close{width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:default;font-size:16px}
+.titlebar .close:hover{background:#e81123}
+.body{padding:20px}
+.info{display:flex;gap:24px;margin-bottom:16px;font-size:13px;color:#666}
+.info span{font-weight:500;color:#333}
+.diff-container{display:flex;gap:1px;background:#e0e0e0;border-radius:6px;overflow:hidden;margin-bottom:16px}
+.diff-pane{flex:1;display:flex;flex-direction:column;background:#fff}
+.pane-header{background:#f5f6f8;padding:8px 12px;font-size:12px;font-weight:500;color:#666;border-bottom:1px solid #e0e0e0;display:flex;align-items:center;gap:6px}
+.pane-header .badge{font-size:10px;padding:1px 6px;border-radius:3px;color:#fff}
+.pane-header .badge.target{background:#e53935}
+.pane-header .badge.source{background:#43a047}
+.pane-content{flex:1;overflow-y:auto;font-family:'Cascadia Code','Consolas',monospace;font-size:12px;line-height:1.8;max-height:340px}
+.line{display:flex;padding:0 8px;min-height:22px}
+.line .num{width:36px;text-align:right;padding-right:8px;color:#bbb;font-size:11px;flex-shrink:0;user-select:none}
+.line .text{flex:1;white-space:pre}
+.line.del{background:#ffeef0}
+.line.del .text{color:#b71c1c}
+.line.add{background:#e6ffed}
+.line.add .text{color:#1b5e20}
+.line.empty{background:#fafafa}
+.line.empty .text{color:transparent}
+.stats{display:flex;gap:20px;font-size:13px;color:#666;padding:10px 0;margin-bottom:12px}
+.stat{display:flex;align-items:center;gap:6px}
+.stat .dot{width:8px;height:8px;border-radius:2px;display:inline-block}
+.dot.red{background:#e53935}
+.dot.green{background:#43a047}
+.dot.yellow{background:#ffb300}
+.actions{display:flex;justify-content:flex-end;gap:10px;padding-top:16px;border-top:1px solid #eee}
+.btn{padding:8px 20px;border-radius:5px;font-size:13px;cursor:default;border:1px solid #ddd;background:#fff;color:#333}
+.btn.primary{background:#1565c0;color:#fff;border-color:#1565c0}
+</style>
+</head>
+<body>
+<div class="dialog">
+  <div class="titlebar"><span class="title">差异对比: brainstorm</span><span class="close">×</span></div>
+  <div class="body">
+    <div class="info">源: <span>opencode</span> &nbsp;→&nbsp; 目标: <span>Cursor</span> &nbsp;&nbsp;|&nbsp;&nbsp; 分类: <span>Skill</span></div>
+    <div class="diff-container">
+      <div class="diff-pane">
+        <div class="pane-header"><span class="badge target">目标</span> Cursor — brainstorm/SKILL.md</div>
+        <div class="pane-content">
+          <div class="line"><span class="num">1</span><span class="text"># Skill: brainstorm</span></div>
+          <div class="line"><span class="num">2</span><span class="text"></span></div>
+          <div class="line del"><span class="num">3</span><span class="text">## 执行流程</span></div>
+          <div class="line del"><span class="num">4</span><span class="text">1. 议题澄清</span></div>
+          <div class="line del"><span class="num">5</span><span class="text">2. 方案发散</span></div>
+          <div class="line del"><span class="num">6</span><span class="text">3. 专家辩论</span></div>
+          <div class="line del"><span class="num">7</span><span class="text">4. 决策</span></div>
+          <div class="line"><span class="num">8</span><span class="text"></span></div>
+          <div class="line"><span class="num">9</span><span class="text">## 评分系统</span></div>
+          <div class="line"><span class="num">10</span><span class="text">默认权重: 技术25% 商业25% 用户20%</span></div>
+        </div>
+      </div>
+      <div class="diff-pane">
+        <div class="pane-header"><span class="badge source">源</span> opencode — brainstorm/SKILL.md</div>
+        <div class="pane-content">
+          <div class="line"><span class="num">1</span><span class="text"># Skill: brainstorm</span></div>
+          <div class="line"><span class="num">2</span><span class="text"></span></div>
+          <div class="line add"><span class="num">3</span><span class="text">## 完整执行流程</span></div>
+          <div class="line add"><span class="num">4</span><span class="text">1. 议题澄清与框架设定</span></div>
+          <div class="line add"><span class="num">5</span><span class="text">2. 方案发散（≥3个方案）</span></div>
+          <div class="line add"><span class="num">6</span><span class="text">3. 多专家深度辩论（6角色）</span></div>
+          <div class="line add"><span class="num">7</span><span class="text">4. 量化评估与决策</span></div>
+          <div class="line add"><span class="num">8</span><span class="text">5. 输出完整报告</span></div>
+          <div class="line"><span class="num">9</span><span class="text"></span></div>
+          <div class="line"><span class="num">10</span><span class="text">## 评分系统</span></div>
+          <div class="line"><span class="num">11</span><span class="text">默认权重: 技术25% 商业25% 用户20%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="dot green"></span> 新增 6 行</div>
+      <div class="stat"><span class="dot red"></span> 删除 5 行</div>
+      <div class="stat"><span class="dot yellow"></span> 修改 0 行</div>
+    </div>
+    <div class="actions">
+      <button class="btn">关闭</button>
+      <button class="btn primary">使用源覆盖目标</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

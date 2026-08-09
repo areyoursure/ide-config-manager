@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDE Config Manager — 原型总览</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI','Microsoft YaHei',sans-serif;background:#f0f2f5;color:#1a1a2e;padding:40px}
+h1{font-size:28px;margin-bottom:8px;color:#1a237e}
+.subtitle{color:#666;margin-bottom:32px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.06);transition:transform .2s,box-shadow .2s;cursor:pointer;text-decoration:none;color:inherit;display:block}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,0.1)}
+.card h3{font-size:16px;margin-bottom:8px;color:#1565c0}
+.card p{font-size:13px;color:#666;line-height:1.6}
+.card .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;margin-top:8px}
+.tag-page{background:#e3f2fd;color:#1565c0}
+.tag-dialog{background:#fff3e0;color:#e65100}
+</style>
+</head>
+<body>
+<h1>IDE Config Manager</h1>
+<p class="subtitle">原型设计预览 — 点击卡片查看各页面原型</p>
+
+<div class="grid">
+  <a href="main-window.html" class="card">
+    <h3>主窗口 — 默认状态</h3>
+    <p>三栏布局：左侧IDE源树、中间分类列表+预览、右侧同步面板。展示 opencode / Cursor / Claude 三个已配置源。</p>
+    <span class="tag tag-page">主页面</span>
+  </a>
+  <a href="main-window-selected.html" class="card">
+    <h3>主窗口 — 选中状态 + 右键菜单</h3>
+    <p>多选配置项后的状态，右键菜单显示上下文操作（同步到、编辑、删除、打开目录）。</p>
+    <span class="tag tag-page">主页面</span>
+  </a>
+  <a href="main-window-empty.html" class="card">
+    <h3>主窗口 — 空状态</h3>
+    <p>无IDE源或无配置项时的空状态展示，引导用户添加第一个IDE源。</p>
+    <span class="tag tag-page">主页面</span>
+  </a>
+  <a href="sync-preview.html" class="card">
+    <h3>同步预览对话框</h3>
+    <p>展示同步预览结果：新建项、冲突项、跳过项分类显示，底部差异预览区，确认/取消按钮。</p>
+    <span class="tag tag-dialog">对话框</span>
+  </a>
+  <a href="diff-viewer.html" class="card">
+    <h3>差异对比对话框</h3>
+    <p>双栏 diff 对比视图：左侧目标、右侧源，红绿高亮显示增删改行，统计变更行数。</p>
+    <span class="tag tag-dialog">对话框</span>
+  </a>
+  <a href="rule-editor.html" class="card">
+    <h3>规则编辑器对话框</h3>
+    <p>新建/编辑 Rule 的模态对话框，含名称输入、模板选择、内容编辑区、保存位置提示。</p>
+    <span class="tag tag-dialog">对话框</span>
+  </a>
+  <a href="add-source.html" class="card">
+    <h3>添加 IDE 源对话框</h3>
+    <p>添加自定义IDE配置源，输入名称、选择路径，显示路径结构要求说明。</p>
+    <span class="tag tag-dialog">对话框</span>
+  </a>
+  <a href="delete-confirm.html" class="card">
+    <h3>确认删除对话框</h3>
+    <p>删除操作二次确认，列出将被删除的配置项清单，明确标注"不可撤销"。</p>
+    <span class="tag tag-dialog">对话框</span>
+  </a>
+</div>
+</body>
+</html>

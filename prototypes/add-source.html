@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>添加IDE源 | 确认删除 — IDE Config Manager</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI','Microsoft YaHei',sans-serif;background:rgba(0,0,0,0.4);display:flex;justify-content:center;align-items:center;min-height:100vh;gap:40px;flex-wrap:wrap;padding:40px}
+.dialog{width:520px;background:#fff;border-radius:10px;box-shadow:0 12px 48px rgba(0,0,0,0.25);overflow:hidden}
+.titlebar{height:38px;background:#1a237e;display:flex;align-items:center;padding:0 16px;color:#fff;font-size:13px;font-weight:500}
+.titlebar .title{flex:1}
+.titlebar .close{width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:default;font-size:16px}
+.titlebar .close:hover{background:#e81123}
+.body{padding:20px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:12px;font-weight:500;color:#333;margin-bottom:4px}
+.form-group .hint{font-size:11px;color:#888;margin-top:2px}
+input[type=text]{width:100%;padding:8px 10px;border:1px solid #ddd;border-radius:5px;font-size:13px;font-family:inherit;outline:none}
+input[type=text]:focus{border-color:#1565c0;box-shadow:0 0 0 2px rgba(21,101,192,0.1)}
+.radio-group{display:flex;gap:16px;margin-bottom:8px}
+.radio-group label{display:flex;align-items:center;gap:4px;font-size:13px;cursor:default;font-weight:400}
+.radio-group input[type=radio]{accent-color:#1565c0}
+.path-input{display:flex;gap:6px}
+.path-input input{flex:1}
+.path-input button{padding:8px 12px;border:1px solid #ddd;border-radius:5px;background:#fff;cursor:default;font-size:13px}
+.path-structure{background:#f5f7fa;border-radius:6px;padding:12px;font-family:'Cascadia Code','Consolas',monospace;font-size:11px;line-height:1.8;color:#666}
+.actions{display:flex;justify-content:flex-end;gap:10px;padding-top:16px;border-top:1px solid #eee}
+.btn{padding:8px 20px;border-radius:5px;font-size:13px;cursor:default;border:1px solid #ddd;background:#fff;color:#333}
+.btn.primary{background:#1565c0;color:#fff;border-color:#1565c0}
+/* Delete dialog */
+.delete-icon{text-align:center;font-size:40px;margin-bottom:8px}
+.delete-title{text-align:center;font-size:15px;font-weight:500;color:#333;margin-bottom:4px}
+.delete-desc{text-align:center;font-size:13px;color:#d32f2f;margin-bottom:16px}
+.delete-list{background:#fff5f5;border:1px solid #ffcdd2;border-radius:6px;padding:12px;margin-bottom:16px;font-size:13px}
+.delete-list .item{padding:4px 0;color:#c62828;display:flex;align-items:center;gap:6px}
+.delete-list .item::before{content:'•';font-weight:bold}
+.delete-count{text-align:center;font-size:13px;color:#666;margin-bottom:4px}
+.btn.danger{background:#d32f2f;color:#fff;border-color:#d32f2f}
+</style>
+</head>
+<body>
+<div class="dialog">
+  <div class="titlebar"><span class="title">添加 IDE 源</span><span class="close">×</span></div>
+  <div class="body">
+    <div class="form-group">
+      <label>名称 <span style="color:#e53935">*</span></label>
+      <input type="text" placeholder="例如: MyIDE">
+      <div class="hint">* 必填，用于显示在左侧树中</div>
+    </div>
+    <div class="form-group">
+      <label>类型</label>
+      <div class="radio-group">
+        <label><input type="radio" name="type" checked> 自定义路径</label>
+        <label><input type="radio" name="type"> 自动识别</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>路径 <span style="color:#e53935">*</span></label>
+      <div class="path-input">
+        <input type="text" placeholder="C:\Users\xxx\.my-ide">
+        <button>📂</button>
+      </div>
+      <div class="hint">* 必填，选择 IDE 的配置根目录</div>
+    </div>
+    <div class="path-structure">
+      路径结构要求:<br>
+      {path}/<br>
+      &nbsp;&nbsp;├── skills/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(可选)<br>
+      &nbsp;&nbsp;├── rules/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(可选)<br>
+      &nbsp;&nbsp;└── agents/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(可选)
+    </div>
+    <div class="actions">
+      <button class="btn">取消</button>
+      <button class="btn primary">添加</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog">
+  <div class="titlebar"><span class="title">确认删除</span><span class="close">×</span></div>
+  <div class="body">
+    <div class="delete-icon">⚠️</div>
+    <div class="delete-title">确定要删除以下配置项吗？</div>
+    <div class="delete-desc">此操作不可撤销</div>
+    <div class="delete-list">
+      <div class="item">brainstorm (Skill, opencode)</div>
+      <div class="item">code-review (Skill, opencode)</div>
+    </div>
+    <div class="delete-count">共 2 项将被删除</div>
+    <div class="actions">
+      <button class="btn">取消</button>
+      <button class="btn danger">确认删除</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
