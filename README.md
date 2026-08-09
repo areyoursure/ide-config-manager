@@ -92,4 +92,4 @@ ide-config-manager/
 
 ## License
 
-本项目为个人项目，未指定开源许可证。
+本项目使用 [MIT License](LICENSE) 开源。
