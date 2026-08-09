@@ -11,7 +11,7 @@
 
 ## 界面预览
 
-![IDE Config Manager 主界面](image/20260809-220052.jpg)
+![IDE Config Manager 主界面](image/20260809-221336.jpg)
 
 ## 功能特性
 
